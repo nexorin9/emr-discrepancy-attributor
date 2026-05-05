@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<medicalRecords>
+  <record>
+    <patient_id>P003</patient_id>
+    <record_id>EMR-P003-001</record_id>
+    <record_type>手术记录</record_type>
+    <content>手术记录
+
+患者：王五，性别：男，年龄：38岁。
+
+术前诊断：右侧颞部外伤后头痛恶心3小时。
+
+CT检查：右侧颞部硬膜外血肿，中线左偏。
+
+手术名称：血肿清除术
+
+手术日期：2024-03-12
+
+手术医师：赵主任
+
+手术经过：全麻成功后，取右侧颞部马蹄形切口，长约12cm。切开皮肤、肌肉，钻孔后扩大骨窗，清除硬膜外血肿约50ml。止血后，置引流管一根。
+
+2024-03-18 患者恢复良好，予以出院。
+    </content>
+    <record_date>2024-03-18</record_date>
+    <author>赵主任</author>
+    <department>神经外科</department>
+  </record>
+  <record>
+    <patient_id>P003</patient_id>
+    <record_id>EMR-P003-002</record_id>
+    <record_type>病程记录</record_type>
+    <content>病程记录
+
+入院日期：2024-03-10
+
+主诉：右侧颞部外伤后头痛、恶心3小时。
+
+CT检查：右侧颞部硬膜外血肿，中线左偏约0.5cm。
+
+2024-03-12 在全麻下行血肿清除术，手术顺利。
+
+术后恢复良好，无明显神经系统阳性体征。
+
+2024-03-18 患者恢复良好，予以出院。
+
+出院诊断：颅内出血（S06.301）
+    </content>
+    <record_date>2024-03-18</record_date>
+    <author>刘医生</author>
+    <department>神经外科</department>
+  </record>
+  <!-- 注意：本例中故意不包含知情同意书记录，用于测试"知情同意书缺失"检测规则 -->
+</medicalRecords>

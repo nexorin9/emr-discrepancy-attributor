@@ -1,0 +1,26 @@
+# 病历差异归因台账 - 规则配置
+# EMR Discrepancy Attributor - Rules Configuration
+
+rules:
+  # 手术名称一致性规则
+  # Checks if surgery names in homepage match EMR records
+  surgery_consistency:
+    enabled: true
+    strict_mode: false  # 严格模式：名称必须完全一致，不允许部分匹配
+
+  # 诊断编码匹配规则
+  # Checks if diagnosis codes (ICD-10/ICD-9) match between homepage and EMR
+  diagnosis_code_match:
+    enabled: true
+    strict_code_match: false  # 严格模式：编码必须精确匹配
+
+  # 时间序矛盾规则
+  # Detects temporal contradictions (surgery before admission, etc.)
+  timeline_conflict:
+    enabled: true
+
+  # 知情同意书关联规则
+  # Checks if procedures requiring consent have corresponding consent docs
+  informed_consent:
+    enabled: true
+    require_emergency_consent: true  # 紧急操作也要求知情同意

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<medicalRecords>
+  <record>
+    <patient_id>P001</patient_id>
+    <record_id>EMR-P001-001</record_id>
+    <record_type>手术记录</record_type>
+    <content>手术记录
+
+患者：张三，性别：男，年龄：45岁。
+
+术前诊断：左侧股骨骨折
+
+手术名称：切开复位内固定术
+
+手术日期：2024-01-17
+
+手术医师：王主任
+
+手术经过：患者仰卧位，常规消毒铺巾。取左大腿外侧切口，长约15cm。切开皮肤、皮下组织及深筋膜，分离肌间隙，显露骨折端。复位骨折端后，使用锁定钢板及螺钉内固定。冲洗切口，放置引流管，逐层缝合。
+
+备注：手术顺利，术中出血约200ml。
+    </content>
+    <record_date>2024-01-17</record_date>
+    <author>王主任</author>
+    <department>骨科</department>
+  </record>
+  <record>
+    <patient_id>P001</patient_id>
+    <record_id>EMR-P001-002</record_id>
+    <record_type>病程记录</record_type>
+    <content>病程记录
+
+入院日期：2024-01-15
+
+主诉：左大腿外伤后疼痛活动受限3小时。
+
+体格检查：左大腿肿胀、畸形，可及异常活动。
+
+辅助检查：X线示左侧股骨骨折。
+
+入院后给予患肢抬高制动，完善术前检查。
+
+2024-01-17 行切开复位内固定术，手术顺利。
+
+2024-01-22 患者恢复良好，予以出院。
+    </content>
+    <record_date>2024-01-22</record_date>
+    <author>李医生</author>
+    <department>骨科</department>
+  </record>
+  <record>
+    <patient_id>P001</patient_id>
+    <record_id>EMR-P001-003</record_id>
+    <record_type>知情同意</record_type>
+    <content>手术知情同意书
+
+患者姓名：张三
+
+手术名称：切开复位内固定术（知情同意书版本）
+
+已向患者及家属详细交代病情、手术方案、风险及预后，患者及家属表示理解并同意手术。
+
+签字日期：2024-01-16
+    </content>
+    <record_date>2024-01-16</record_date>
+    <author>李医生</author>
+    <department>骨科</department>
+  </record>
+</medicalRecords>

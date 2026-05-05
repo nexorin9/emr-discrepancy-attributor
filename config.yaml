@@ -1,0 +1,44 @@
+# 病历差异归因台账 - 规则配置示例
+# 复制此文件为 config.yaml 进行本地配置
+
+rules:
+  # 手术名称一致性检查
+  surgery_consistency:
+    enabled: true
+    strict_mode: false  # true: 严格匹配; false: 允许部分匹配
+
+  # 诊断编码匹配检查
+  diagnosis_code_match:
+    enabled: true
+    strict_code_match: false  # true: 编码必须精确匹配; false: 允许格式差异
+
+  # 时间序矛盾检查
+  timeline_conflict:
+    enabled: true
+    # 允许手术日期在入院前后的小时容差
+    surgery_window_hours: 12
+
+  # 知情同意关联检查
+  informed_consent:
+    enabled: true
+    require_emergency_consent: true  # 紧急手术也需要知情同意
+
+# 高风险操作列表（需要特别关注）
+high_risk_procedures:
+  - 手术
+  - 麻醉
+  - 介入
+  - 放疗
+  - 化疗
+  - 输血
+
+# LLM 归因配置
+llm:
+  provider: ollama  # ollama 或 openai
+  model: qwen2.5:7b
+  temperature: 0.3
+  max_tokens: 1024
+
+# 数据库配置
+database:
+  url: "sqlite:///./data/discrepancies.db"

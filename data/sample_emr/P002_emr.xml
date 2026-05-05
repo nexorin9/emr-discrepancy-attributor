@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<medicalRecords>
+  <record>
+    <patient_id>P002</patient_id>
+    <record_id>EMR-P002-001</record_id>
+    <record_type>病程记录</record_type>
+    <content>病程记录
+
+患者：李四，性别：女，年龄：62岁。
+
+入院日期：2024-02-01
+
+主诉：上腹部疼痛伴黑便2天。
+
+既往史：否认高血压、糖尿病史。
+
+入院后检查：胃镜示胃角溃疡伴出血，幽门螺杆菌阳性。
+
+出院诊断：胃溃疡伴出血
+
+最后诊断编码：K25.401
+
+住院经过：抑酸、止血、抗HP治疗后出血停止，病情稳定。
+
+2024-02-08 患者病情稳定，予以出院。
+    </content>
+    <record_date>2024-02-08</record_date>
+    <author>张主任</author>
+    <department>消化内科</department>
+  </record>
+  <record>
+    <patient_id>P002</patient_id>
+    <record_id>EMR-P002-002</record_id>
+    <record_type>检查报告</record_type>
+    <content>胃镜检查报告
+
+检查日期：2024-02-02
+
+检查所见：胃角可见一溃疡，大小约1.0cm，表面覆白苔，周围黏膜充血水肿。
+
+诊断：胃溃疡（性质待病理）
+
+备注：幽门螺杆菌快速尿素酶试验阳性。
+    </content>
+    <record_date>2024-02-02</record_date>
+    <author>内镜室</author>
+    <department>消化内科</department>
+  </record>
+</medicalRecords>

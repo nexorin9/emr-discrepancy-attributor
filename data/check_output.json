@@ -1,0 +1,56 @@
+[
+  {
+    "discrepancy": {
+      "patient_id": "P001",
+      "discrepancy_type": "surgery_name_mismatch",
+      "homepage_field": "手术编码",
+      "homepage_value": "79.891",
+      "emr_value": null,
+      "emr_record_id": null,
+      "risk_level": "medium",
+      "description": "首页手术「79.891」在病历文书未见记录",
+      "detected_at": "2026-05-05 19:30:03.405275"
+    },
+    "attribution": null,
+    "status": "pending",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "notes": null
+  },
+  {
+    "discrepancy": {
+      "patient_id": "P003",
+      "discrepancy_type": "informed_consent_missing",
+      "homepage_field": "手术/操作",
+      "homepage_value": "01.231",
+      "emr_value": null,
+      "emr_record_id": null,
+      "risk_level": "high",
+      "description": "存在需知情同意的操作（01.231），但病历中未找到知情同意文书",
+      "detected_at": "2026-05-05 19:30:03.420918"
+    },
+    "attribution": null,
+    "status": "pending",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "notes": null
+  },
+  {
+    "discrepancy": {
+      "patient_id": "P003",
+      "discrepancy_type": "surgery_name_mismatch",
+      "homepage_field": "手术编码",
+      "homepage_value": "01.231",
+      "emr_value": null,
+      "emr_record_id": null,
+      "risk_level": "medium",
+      "description": "首页手术「01.231」在病历文书未见记录",
+      "detected_at": "2026-05-05 19:30:03.420918"
+    },
+    "attribution": null,
+    "status": "pending",
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "notes": null
+  }
+]

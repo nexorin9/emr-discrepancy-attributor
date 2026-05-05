@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>病历差异归因台账</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>病历差异归因台账</h1>
+            <p class="subtitle">EMR Discrepancy Attributor — 病案首页与电子病历差异核查系统</p>
+        </header>
+
+        <div class="toolbar">
+            <div class="filter-group">
+                <label>
+                    <span>患者ID</span>
+                    <input type="text" id="filter-patient-id" placeholder="如 P001">
+                </label>
+                <label>
+                    <span>差异类型</span>
+                    <select id="filter-type">
+                        <option value="">全部</option>
+                        <option value="surgery_inconsistency">手术名称不一致</option>
+                        <option value="diagnosis_code_mismatch">诊断编码不匹配</option>
+                        <option value="timeline_conflict">时间序矛盾</option>
+                        <option value="informed_consent_missing">知情同意书缺失</option>
+                        <option value="primary_diagnosis_conflict">主诊断与病程不一致</option>
+                    </select>
+                </label>
+                <label>
+                    <span>风险等级</span>
+                    <select id="filter-risk">
+                        <option value="">全部</option>
+                        <option value="high">高风险</option>
+                        <option value="medium">中风险</option>
+                        <option value="low">低风险</option>
+                    </select>
+                </label>
+                <label>
+                    <span>状态</span>
+                    <select id="filter-status">
+                        <option value="">全部</option>
+                        <option value="pending">待审核</option>
+                        <option value="reviewed">已审核</option>
+                        <option value="resolved">已处理</option>
+                    </select>
+                </label>
+            </div>
+            <div class="action-group">
+                <button id="btn-query" class="btn btn-primary">查询</button>
+                <button id="btn-reset" class="btn btn-secondary">重置</button>
+                <button id="btn-refresh" class="btn btn-secondary">刷新</button>
+            </div>
+        </div>
+
+        <div class="stats-bar" id="stats-bar">
+            <div class="stat-item">
+                <span class="stat-label">总记录数</span>
+                <span class="stat-value" id="stat-total">0</span>
+            </div>
+            <div class="stat-item stat-high">
+                <span class="stat-label">高风险</span>
+                <span class="stat-value" id="stat-high">0</span>
+            </div>
+            <div class="stat-item stat-medium">
+                <span class="stat-label">中风险</span>
+                <span class="stat-value" id="stat-medium">0</span>
+            </div>
+            <div class="stat-item stat-low">
+                <span class="stat-label">低风险</span>
+                <span class="stat-value" id="stat-low">0</span>
+            </div>
+            <div class="stat-item stat-pending">
+                <span class="stat-label">待审核</span>
+                <span class="stat-value" id="stat-pending">0</span>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <table class="data-table" id="discrepancy-table">
+                <thead>
+                    <tr>
+                        <th>患者ID</th>
+                        <th>差异类型</th>
+                        <th>首页字段</th>
+                        <th>首页值</th>
+                        <th>病历值</th>
+                        <th>风险等级</th>
+                        <th>状态</th>
+                        <th>检测时间</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody id="table-body">
+                    <tr class="empty-row">
+                        <td colspan="9">
+                            <div class="empty-state">
+                                <span class="empty-icon">📋</span>
+                                <p>暂无数据</p>
+                                <p class="empty-hint">点击"查询"按钮加载数据，或使用筛选条件</p>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="pagination" id="pagination">
+            <span class="page-info">共 <span id="total-records">0</span> 条记录</span>
+            <div class="page-controls">
+                <button id="btn-prev" class="btn btn-small" disabled>上一页</button>
+                <span class="page-number">第 <span id="current-page">1</span> 页</span>
+                <button id="btn-next" class="btn btn-small" disabled>下一页</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 详情弹窗 -->
+    <div class="modal" id="detail-modal">
+        <div class="modal-overlay" id="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>差异详情</h2>
+                <button class="btn-close" id="btn-close-modal">&times;</button>
+            </div>
+            <div class="modal-body" id="modal-body">
+                <div class="detail-loading">加载中...</div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="btn-close-footer">关闭</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast 通知 -->
+    <div class="toast" id="toast">
+        <span class="toast-message" id="toast-message"></span>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
